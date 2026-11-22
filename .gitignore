@@ -38,7 +38,8 @@ lerna-debug.log*
 Thumbs.db
 
 # Test artifacts
-screenshots/
+/screenshots/
+capture_docs.mjs
 smoke-test.js
 verify-*.js
 test_*.mjs
