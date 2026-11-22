@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F9FAFB;
+  --border-hairline: #E5E7EB;
+  --text-primary: #171717;
+  --text-secondary: #6B7280;
+  --accent: #FF385C;
+  --accent-hover: #E31C5F;
+}
+
+.dark {
+  --bg-canvas: #000000;
+  --bg-surface: #0A0A0A;
+  --bg-elevated: #141414;
+  --border-hairline: #1F1F1F;
+  --text-primary: #EDEDED;
+  --text-secondary: #9CA3AF;
+  --accent: #006EFE;
+  --accent-hover: #0057CC;
+}
+
+@layer base {
+  html {
+    font-family: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+}
+
+/* Custom Scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.dark ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #000000;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 9999px;
+  border: 2px solid #000000;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #383838;
+}
+.dark {
+  scrollbar-color: #262626 #000000;
+}
+
+/* DayPicker Light Theme */
+.rdp-root {
+  --rdp-accent-color: #FF385C;
+  --rdp-accent-background-color: #FFF1F2;
+  --rdp-day-height: 38px;
+  --rdp-day-width: 38px;
+  --rdp-day_button-height: 36px;
+  --rdp-day_button-width: 36px;
+  --rdp-day_button-border-radius: 9999px;
+  margin: 0 auto;
+}
+
+.rdp-month_caption {
+  font-weight: 700;
+  color: #171717;
+  font-size: 0.95rem;
+}
+
+.rdp-weekday {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #737373;
+}
+
+.rdp-day_button {
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.rdp-day_button:hover:not([disabled]) {
+  background-color: #F5F5F5;
+  color: #171717;
+}
+
+.rdp-booked-day .rdp-day_button,
+button.rdp-booked-day,
+.rdp-day.rdp-booked-day button {
+  text-decoration: line-through !important;
+  color: #A3A3A3 !important;
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+  background-color: #FAFAFA !important;
+}
+
+.rdp-range_start .rdp-day_button,
+.rdp-range_end .rdp-day_button {
+  background-color: #FF385C !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+.rdp-range_middle .rdp-day_button {
+  background-color: #FFF1F2 !important;
+  color: #BE123C !important;
+  border-radius: 0 !important;
+}
+
+/* DayPicker Night Theme (.dark) */
+.dark .rdp-root {
+  --rdp-accent-color: #006EFE;
+  --rdp-accent-background-color: rgba(0, 110, 254, 0.16);
+}
+
+.dark .rdp-month_caption {
+  color: #EDEDED;
+}
+
+.dark .rdp-weekday {
+  color: #9CA3AF;
+}
+
+.dark .rdp-day_button {
+  color: #EDEDED;
+}
+
+.dark .rdp-day_button:hover:not([disabled]) {
+  background-color: #141414;
+  color: #FFFFFF;
+}
+
+.dark .rdp-booked-day .rdp-day_button,
+.dark button.rdp-booked-day,
+.dark .rdp-day.rdp-booked-day button {
+  text-decoration: line-through !important;
+  color: #525252 !important;
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+  background-color: #0F0F0F !important;
+}
+
+.dark .rdp-range_start .rdp-day_button,
+.dark .rdp-range_end .rdp-day_button {
+  background-color: #006EFE !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+.dark .rdp-range_middle .rdp-day_button {
+  background-color: rgba(0, 110, 254, 0.22) !important;
+  color: #60A5FA !important;
+  border-radius: 0 !important;
+}
+
+/* 3D Perspective Modal Entrance */
+@keyframes modal3dIn {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(8deg) scale(0.96) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(0deg) scale(1) translateY(0);
+  }
+}
+
+.animate-modal-3d {
+  animation: modal3dIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: center top;
+}
+
+/* Reduced Motion Safety */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
