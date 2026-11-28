@@ -15,9 +15,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     try {
       const saved = localStorage.getItem('staynest_theme');
       if (saved === 'light' || saved === 'dark') return saved;
-      return 'dark'; // Default to Night Mode
+      return 'light'; // Default to Light Mode
     } catch {
-      return 'dark';
+      return 'light';
     }
   });
 

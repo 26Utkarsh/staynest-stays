@@ -9,13 +9,13 @@
       content="StayNest is an independent full-stack vacation rental and stay booking demo application featuring curated cabins, villas, and simulated sandbox checkout."
     />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="theme-color" content="#000000" id="theme-color-meta" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="theme-color" content="#FFFFFF" id="theme-color-meta" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Cpath d='M6 16.5L18 6.5L30 16.5V21C30 27.6274 24.6274 32 18 32C11.3726 32 6 27.6274 6 21V16.5Z' stroke='%23006EFE' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.5 21.5C14 24 16 25 18 25C20 25 22 24 23.5 21.5' stroke='%23006EFE' stroke-width='2.8' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='16.5' r='2.2' fill='%23006EFE'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Cpath d='M6 16.5L18 6.5L30 16.5V21C30 27.6274 24.6274 32 18 32C11.3726 32 6 27.6274 6 21V16.5Z' stroke='%23FF385C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.5 21.5C14 24 16 25 18 25C20 25 22 24 23.5 21.5' stroke='%23FF385C' stroke-width='2.8' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='16.5' r='2.2' fill='%23FF385C'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,7 +26,7 @@
     <script>
       (function() {
         try {
-          var saved = localStorage.getItem('staynest_theme') || 'dark';
+          var saved = localStorage.getItem('staynest_theme') || 'light';
           if (saved === 'dark') {
             document.documentElement.classList.add('dark');
             var meta = document.getElementById('theme-color-meta');

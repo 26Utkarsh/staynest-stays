@@ -6,6 +6,7 @@ import { Navbar } from '../components/Navbar';
 import { CategoryBar } from '../components/CategoryBar';
 import { SearchModal } from '../components/SearchModal';
 import { ListingCard } from '../components/ListingCard';
+import { DealsBanner, DealPromo } from '../components/DealsBanner';
 
 const INITIAL_FILTERS: SearchFilters = {
   category: 'All',
@@ -18,9 +19,20 @@ const INITIAL_FILTERS: SearchFilters = {
 
 export function HomePage() {
   const [filters, setFilters] = useState<SearchFilters>(INITIAL_FILTERS);
+  const [activeDealId, setActiveDealId] = useState<string | null>(null);
   const [listings, setListings] = useState<Listing[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchOpen, setSearchOpen] = useState(false);
+
+  function handleSelectDeal(deal: DealPromo) {
+    setActiveDealId(deal.id);
+    setFilters({ ...INITIAL_FILTERS, ...deal.filterPatch });
+  }
+
+  function handleResetAll() {
+    setActiveDealId(null);
+    setFilters(INITIAL_FILTERS);
+  }
 
   useEffect(() => {
     const params = new URLSearchParams();
@@ -54,12 +66,40 @@ export function HomePage() {
 
       <CategoryBar
         selected={filters.category}
-        onSelect={(category) => setFilters((prev) => ({ ...prev, category }))}
+        onSelect={(category) => {
+          setActiveDealId(null);
+          setFilters((prev) => ({ ...prev, category }));
+        }}
         onOpenFilters={() => setSearchOpen(true)}
         hasActiveFilters={hasActiveFilters}
       />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <DealsBanner
+          activeDealId={activeDealId}
+          onSelectDeal={handleSelectDeal}
+          onClearDeal={handleResetAll}
+        />
+
+        <div className="flex items-center justify-between gap-4 mb-4">
+          <p className="text-sm font-medium text-neutral-600 dark:text-[#9CA3AF]">
+            {loading
+              ? 'Loading curated stays...'
+              : `${listings.length} ${listings.length === 1 ? 'stay' : 'stays'} available${
+                  filters.category !== 'All' ? ` in ${filters.category}` : ''
+                }${filters.location ? ` · ${filters.location}` : ''}`}
+          </p>
+          {(hasActiveFilters || filters.category !== 'All' || activeDealId) && (
+            <button
+              type="button"
+              onClick={handleResetAll}
+              className="text-xs font-semibold text-brand dark:text-[#006EFE] hover:underline cursor-pointer"
+            >
+              Reset view
+            </button>
+          )}
+        </div>
+
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-9">
             {Array.from({ length: 8 }).map((_, idx) => (
@@ -79,7 +119,7 @@ export function HomePage() {
               Try adjusting your destination, dates, or price filter to explore more properties.
             </p>
             <button
-              onClick={() => setFilters(INITIAL_FILTERS)}
+              onClick={handleResetAll}
               className="mt-5 px-5 py-2.5 rounded-xl bg-neutral-900 dark:bg-[#006EFE] text-white text-sm font-semibold hover:bg-neutral-800 dark:hover:bg-[#0057CC] transition min-h-[44px] cursor-pointer"
             >
               Reset all filters
@@ -98,8 +138,11 @@ export function HomePage() {
         open={searchOpen}
         filters={filters}
         onClose={() => setSearchOpen(false)}
-        onApply={setFilters}
-        onReset={() => setFilters(INITIAL_FILTERS)}
+        onApply={(next) => {
+          setActiveDealId(null);
+          setFilters(next);
+        }}
+        onReset={handleResetAll}
       />
 
       <footer className="border-t border-neutral-200 dark:border-[#1F1F1F] mt-12 py-8 text-center text-xs text-neutral-500 dark:text-[#9CA3AF]">

@@ -194,14 +194,14 @@ export function Navbar({ onOpenSearch, activeLocation, activeGuests }: NavbarPro
                     <Link
                       to="/auth"
                       onClick={() => setMenuOpen(false)}
-                      className="block px-4 py-2.5 hover:bg-neutral-50 dark:hover:bg-[#141414] font-semibold min-h-[44px] flex items-center"
+                      className="px-4 py-2.5 hover:bg-neutral-50 dark:hover:bg-[#141414] font-semibold min-h-[44px] flex items-center"
                     >
                       Sign up
                     </Link>
                     <Link
                       to="/auth"
                       onClick={() => setMenuOpen(false)}
-                      className="block px-4 py-2.5 hover:bg-neutral-50 dark:hover:bg-[#141414] text-neutral-700 dark:text-neutral-300 min-h-[44px] flex items-center"
+                      className="px-4 py-2.5 hover:bg-neutral-50 dark:hover:bg-[#141414] text-neutral-700 dark:text-neutral-300 min-h-[44px] flex items-center"
                     >
                       Log in
                     </Link>
