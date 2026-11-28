@@ -1,5 +1,9 @@
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+
 export async function apiRequest<T>(url: string, options: RequestInit = {}): Promise<T> {
-  const res = await fetch(url, {
+  const fullUrl = url.startsWith('/') ? `${API_BASE}${url}` : url;
+
+  const res = await fetch(fullUrl, {
     ...options,
     credentials: 'include',
     headers: {

@@ -14,7 +14,7 @@ An end-to-end, production-grade Airbnb-inspired property rental and booking plat
 [![MongoDB](https://img.shields.io/badge/MongoDB-In--Memory%20Ready-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 [![Razorpay](https://img.shields.io/badge/Razorpay-Sandbox%20%2B%20Mock-0C2340?logo=razorpay&logoColor=white)](https://razorpay.com/)
 
-[Explore Features](#-key-features) • [Visual Showcase](#-visual-showcase) • [System Architecture](#-system-architecture) • [Workflow](#-application-workflow) • [Quick Start](#-quick-start) • [API Reference](#-api-endpoints)
+[Explore Features](#-key-features) • [Visual Showcase](#-visual-showcase) • [System Architecture](#-system-architecture) • [Workflow](#-application-workflow) • [Quick Start](#-quick-start) • [Deploy to Render](#-deploy-to-rendercom) • [API Reference](#-api-endpoints)
 
 </div>
 
@@ -212,6 +212,75 @@ npm run dev
 ```bash
 npm run build
 ```
+
+---
+
+## ☁️ Deploy to Render.com
+
+StayNest is configured for single-service full-stack deployment on [Render.com](https://render.com). The Express backend serves the API on `/api/*` and statically serves the built React SPA on `/*` with client-side routing fallback. This saves free tier hours, eliminates cross-origin cookie issues (`credentials: 'include'`), and runs completely free.
+
+### Option 1: 1-Click Blueprint Deployment (Recommended)
+
+The repository includes a ready-to-use [`render.yaml`](render.yaml) blueprint:
+
+1. Sign up or log in to [Render Dashboard](https://dashboard.render.com/).
+2. Click **New +** in the top navigation bar and select **Blueprint**.
+3. Connect your GitHub repository (`https://github.com/26Utkarsh/staynest-airbnb`).
+4. Render will automatically detect `render.yaml`, parse the build and start commands, and generate a secure random `JWT_SECRET`.
+5. Click **Apply**. Render will install dependencies, compile the TypeScript backend and React frontend, and deploy your live URL (e.g. `https://staynest-airbnb.onrender.com`).
+
+---
+
+### Option 2: Manual Web Service Deployment
+
+If you prefer to configure the Web Service manually:
+
+1. In Render Dashboard, click **New +** → **Web Service**.
+2. Connect your GitHub repository: `https://github.com/26Utkarsh/staynest-airbnb`.
+3. Configure the following service settings:
+
+| Setting | Value |
+| :--- | :--- |
+| **Name** | `staynest-airbnb` |
+| **Region** | Oregon (US West) or your closest region |
+| **Branch** | `main` |
+| **Root Directory** | *(leave blank / project root)* |
+| **Runtime** | `Node` |
+| **Build Command** | `npm run install:all && npm run build` |
+| **Start Command** | `npm start` |
+| **Instance Type** | `Free` |
+
+4. Scroll down to **Health Check Path** and set it to:
+   ```text
+   /api/health
+   ```
+
+5. Under **Environment Variables**, add the following keys:
+
+| Key | Value | Description |
+| :--- | :--- | :--- |
+| `NODE_ENV` | `production` | Enables production optimizations and client serving |
+| `PORT` | `10000` | Render default port (injected automatically or specified) |
+| `MONGO_URI` | `memory` | Built-in in-memory MongoDB (or your MongoDB Atlas connection string) |
+| `JWT_SECRET` | *(click Generate or enter a random 32+ char string)* | Secret for signing JWT authentication tokens |
+| `RAZORPAY_KEY_ID` | `mock` | Mock sandbox key (or real `rzp_test_...` key) |
+| `RAZORPAY_KEY_SECRET` | `mock_secret` | Mock sandbox secret (or real test secret) |
+| `RAZORPAY_WEBHOOK_SECRET` | `mock_webhook_secret` | Webhook verification secret |
+
+6. Click **Create Web Service**. Your app will build and go live within 2–3 minutes!
+
+---
+
+### 💾 Persistent Database with MongoDB Atlas (Optional)
+
+By default, `MONGO_URI=memory` runs an automatic in-memory MongoDB instance with pre-seeded properties and demo accounts. If you want user bookings, reviews, and host listings to persist across Render sleep/wake cycles:
+
+1. Create a free M0 cluster at [MongoDB Atlas](https://www.mongodb.com/cloud/atlas).
+2. Go to **Network Access** and allow IP address `0.0.0.0/0` (all incoming connections from Render).
+3. Under **Database Access**, create a database user and password.
+4. Copy your connection string (`mongodb+srv://<user>:<password>@cluster0.xxx.mongodb.net/staynest?retryWrites=true&w=majority`).
+5. In Render Dashboard under **Environment**, update `MONGO_URI` to your Atlas connection string.
+6. Trigger a redeploy — StayNest will automatically seed the initial properties on first run without overwriting existing data!
 
 ---
 
