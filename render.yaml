@@ -1,7 +1,7 @@
 services:
   # StayNest Full-Stack Web Service (Express API + React Vite SPA)
   - type: web
-    name: staynest-airbnb
+    name: staynest-stays
     env: node
     plan: free
     region: oregon

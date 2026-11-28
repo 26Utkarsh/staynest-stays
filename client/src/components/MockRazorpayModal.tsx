@@ -49,7 +49,7 @@ export function MockRazorpayModal({
         <div className="bg-[#072654] dark:bg-[#0B1E38] text-white px-6 py-5 flex items-center justify-between border-b border-blue-900/40">
           <div>
             <p className="text-xs uppercase tracking-wider text-blue-200 font-semibold">
-              Razorpay Sandbox Checkout
+              StayNest Sandbox Checkout (Test Mode)
             </p>
             <h3 className="font-bold text-lg mt-0.5 truncate max-w-[260px]">{listingTitle}</h3>
             <p className="text-xs text-blue-200 mt-0.5">{userEmail}</p>
@@ -106,7 +106,7 @@ export function MockRazorpayModal({
           </button>
 
           <p className="text-[11px] text-center text-neutral-500 dark:text-[#9CA3AF]">
-            Simulated mode active because RAZORPAY_KEY_ID is set to mock. Order ID: {orderId}
+            Simulated sandbox test mode — no real payments, bank logins, or card charges are processed. Order ID: {orderId}
           </p>
         </div>
       </div>

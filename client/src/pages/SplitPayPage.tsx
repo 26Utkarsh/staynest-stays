@@ -14,6 +14,7 @@ import {
 import { apiRequest, formatINR } from '../api/client';
 import { Navbar } from '../components/Navbar';
 import { MockRazorpayModal } from '../components/MockRazorpayModal';
+import { loadRazorpaySdk } from '../utils/loadRazorpay';
 
 interface SplitPayData {
   bookingId: string;
@@ -112,8 +113,9 @@ export function SplitPayPage() {
       return;
     }
 
-    if (!window.Razorpay) {
-      setError('Razorpay SDK failed to load. Please refresh.');
+    const loaded = await loadRazorpaySdk();
+    if (!loaded || !window.Razorpay) {
+      setError('Payment gateway failed to load. Please refresh.');
       return;
     }
 

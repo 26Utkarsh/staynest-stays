@@ -6,6 +6,7 @@ import { apiRequest, formatINR } from '../api/client';
 import { Navbar } from '../components/Navbar';
 import { MockRazorpayModal } from '../components/MockRazorpayModal';
 import { useAuth } from '../context/AuthContext';
+import { loadRazorpaySdk } from '../utils/loadRazorpay';
 
 export function TripsPage() {
   const { user } = useAuth();
@@ -97,7 +98,8 @@ export function TripsPage() {
         return;
       }
 
-      if (!window.Razorpay) {
+      const loaded = await loadRazorpaySdk();
+      if (!loaded || !window.Razorpay) {
         alert('Payment gateway failed to load. Please try again.');
         return;
       }

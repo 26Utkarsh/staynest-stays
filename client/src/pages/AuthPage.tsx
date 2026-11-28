@@ -151,6 +151,10 @@ export function AuthPage() {
               {mode === 'login' ? 'Sign up' : 'Log in'}
             </button>
           </p>
+
+          <p className="text-[11px] text-center text-neutral-400 dark:text-neutral-500 mt-4 pt-4 border-t border-neutral-100 dark:border-[#1F1F1F]">
+            StayNest Sandbox Demo App — Use the one-click Demo Guest or Demo Host buttons above to explore safely without entering personal credentials.
+          </p>
         </div>
       </div>
     </div>

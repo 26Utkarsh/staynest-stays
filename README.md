@@ -227,7 +227,9 @@ The repository includes a ready-to-use [`render.yaml`](render.yaml) blueprint:
 2. Click **New +** in the top navigation bar and select **Blueprint**.
 3. Connect your GitHub repository (`https://github.com/26Utkarsh/staynest-airbnb`).
 4. Render will automatically detect `render.yaml`, parse the build and start commands, and generate a secure random `JWT_SECRET`.
-5. Click **Apply**. Render will install dependencies, compile the TypeScript backend and React frontend, and deploy your live URL (e.g. `https://staynest-airbnb.onrender.com`).
+5. Click **Apply**. Render will install dependencies, compile the TypeScript backend and React frontend, and deploy your live URL (e.g. `https://staynest-stays.onrender.com`).
+
+> **Note:** `render.yaml` intentionally names the Render service `staynest-stays` (rather than including `"airbnb"` in the public subdomain) so automated browser security scanners do not mistakenly flag the `*.onrender.com` URL as brand impersonation.
 
 ---
 
@@ -241,7 +243,7 @@ If you prefer to configure the Web Service manually:
 
 | Setting | Value |
 | :--- | :--- |
-| **Name** | `staynest-airbnb` |
+| **Name** | `staynest-stays` |
 | **Region** | Oregon (US West) or your closest region |
 | **Branch** | `main` |
 | **Root Directory** | *(leave blank / project root)* |

@@ -26,6 +26,7 @@ import { Listing } from '../types';
 import { apiRequest, formatINR } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { MockRazorpayModal } from './MockRazorpayModal';
+import { loadRazorpaySdk } from '../utils/loadRazorpay';
 
 interface BookedRange {
   checkIn: string;
@@ -280,7 +281,8 @@ export function BookingWidget({ listing }: { listing: Listing }) {
         return;
       }
 
-      if (!window.Razorpay) {
+      const loaded = await loadRazorpaySdk();
+      if (!loaded || !window.Razorpay) {
         setError('Payment gateway failed to load. Please try again.');
         return;
       }

@@ -101,6 +101,17 @@ export function HomePage() {
         onApply={setFilters}
         onReset={() => setFilters(INITIAL_FILTERS)}
       />
+
+      <footer className="border-t border-neutral-200 dark:border-[#1F1F1F] mt-12 py-8 text-center text-xs text-neutral-500 dark:text-[#9CA3AF]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="font-medium text-neutral-700 dark:text-[#EDEDED]">
+            StayNest — Independent Full-Stack Stay Booking Showcase
+          </p>
+          <p>
+            Portfolio &amp; sandbox demo environment. No real financial transactions or personal banking data are processed.
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }
