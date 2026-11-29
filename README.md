@@ -1,9 +1,12 @@
 <div align="center">
 
 # 🏡 StayNest
-### Full-Stack Vacation Rental & Booking Platform (MERN + Razorpay)
+### Full-Stack Vacation Rental & Stay Booking Platform (MERN + TypeScript + Razorpay)
 
-An end-to-end, production-grade Airbnb-inspired property rental and booking platform built with **React, TypeScript, Tailwind CSS, Node.js, Express, MongoDB, and Razorpay**.
+An end-to-end, production-ready property discovery, dynamic pricing negotiation, group split-pay, and stay reservation platform built with **React 18, TypeScript, Tailwind CSS, Node.js, Express, MongoDB, and Razorpay**.
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-staynest--stays.onrender.com-FF385C?style=for-the-badge&logo=render&logoColor=white)](https://staynest-stays.onrender.com)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-26Utkarsh%2Fstaynest--airbnb-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/26Utkarsh/staynest-airbnb)
 
 [![React](https://img.shields.io/badge/React-18.3.1-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -11,23 +14,51 @@ An end-to-end, production-grade Airbnb-inspired property rental and booking plat
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![Node.js](https://img.shields.io/badge/Node.js-20+-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Express](https://img.shields.io/badge/Express-4.21-000000?logo=express&logoColor=white)](https://expressjs.com/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-In--Memory%20Ready-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com/)
-[![Razorpay](https://img.shields.io/badge/Razorpay-Sandbox%20%2B%20Mock-0C2340?logo=razorpay&logoColor=white)](https://razorpay.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas%20%2B%20In--Memory-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![Razorpay](https://img.shields.io/badge/Razorpay-Sandbox%20%2B%20Live-0C2340?logo=razorpay&logoColor=white)](https://razorpay.com/)
 
-[Explore Features](#-key-features) • [Visual Showcase](#-visual-showcase) • [System Architecture](#-system-architecture) • [Workflow](#-application-workflow) • [Quick Start](#-quick-start) • [Deploy to Render](#-deploy-to-rendercom) • [API Reference](#-api-endpoints)
+### 🌐 **[Open Live Web App → https://staynest-stays.onrender.com](https://staynest-stays.onrender.com)**
+
+> *Note: Hosted on Render's free tier — the first request after inactivity may take ~30 seconds to wake the server.*
+
+[Key Features](#-key-features) • [Visual Showcase](#-visual-showcase) • [Architecture](#-system-architecture) • [Workflow](#-application-workflow) • [Tech Stack](#-complete-tech-stack) • [Quick Start](#-quick-start) • [Deploy on Render](#-deploy-to-rendercom) • [API Reference](#-api-endpoints)
 
 </div>
 
 ---
 
+## ✨ Key Features
+
+- **🌓 Dual-Theme Engine (Light Default + OLED Night Mode):** Boots cleanly into crisp **Light Mode** (`#FFFFFF` + `#FF385C`) with a zero-flicker inline theme boot script, Geist typography, and a 1-tap toggle to pure **OLED Night Mode** (`#000000` + `#006EFE`).
+- **🏷️ Horizontal Best Deals Carousel:** Interactive seasonal promotions strip (*Goa Beachfront Escapes*, *Luxury Rate Negotiation*, *Group Split-Pay*, *Himalayan Cabins*, *Heritage Havelis*) that dynamically filters the live stays feed.
+- **🔍 Smart Search, Sorting & Filter Chips:** Quick destination pills, tactile guest steppers, date-availability overlap filtering, live sorting (*Recommended*, *Price Low→High*, *Price High→Low*, *Top Rated*), and dismissible active filter chips.
+- **📅 Visual Date-Range Calendar:** Interactive `react-day-picker` calendar (`mode="range"`) with already-reserved dates crossed out and disabled, preventing overlapping check-in/check-out spans while syncing live INR quotes (`nightlyRate × nights + cleaningFee + serviceFee`).
+- **🖼️ Full-Screen Photo Lightbox & Mapped Amenities:** 5-photo bento gallery and mobile swipe carousel with a keyboard-navigable (`←` / `→` / `Esc`) lightbox viewer, native/clipboard Share button, and custom amenity icons.
+- **🤝 Live Price Negotiation ("Make an Offer"):** Guests can propose custom nightly rates; offers meeting the host's threshold auto-accept immediately, while lower offers route to the Host Dashboard for **Accept / Counter-Offer / Decline**.
+- **👥 Group Split-Pay Checkout:** Divide stay totals across 2–20 travelers with unique shareable settlement links (`/split-pay/:shareToken`), real-time progress bars, and individual Razorpay receipts.
+- **💳 Razorpay Checkout & 3D Stay Pass:** Zero-key sandbox simulation (or live Razorpay SDK via env keys) generating a flippable 3D boarding pass with door access codes and reservation metadata.
+- **🏠 Full Host Management Suite:** Create, edit (`/host/edit/:id`), and delete properties, track confirmed revenue analytics, and manage guest offers in one dashboard.
+- **❤️ Optimistic Wishlists & Guest Reviews:** Instant heart bookmarking (`/wishlists`) and verified guest review submission with automatic rating recalculation.
+
+---
+
 ## 📸 Visual Showcase
 
-### 🌓 Dual-Theme System: OLED Night Mode vs. Light Mode
-Switch seamlessly between pure **OLED black (`#000000`)** with electric blue accents (`#006EFE`) and **crisp white** with coral-red accents (`#FF385C`). Zero-flicker reload boot powered by custom CSS theme tokens and Geist typography.
+### 🌓 Light Mode (Default) vs. OLED Night Mode + Best Deals Banner
+Crisp Light Mode by default with coral-red accents (`#FF385C`), horizontal **Best Deals** promotional cards, active filter chips, sorting, and instant switching to pure black OLED Night Mode (`#006EFE`).
 
-| OLED Night Mode (Default) | Light Mode |
+| Light Mode (Default) | OLED Night Mode |
 | :---: | :---: |
-| <img src="docs/screenshots/01_dark_mode_home.png" alt="StayNest OLED Night Mode" width="100%" /> | <img src="docs/screenshots/02_light_mode_home.png" alt="StayNest Light Mode" width="100%" /> |
+| <img src="docs/screenshots/02_light_mode_home.png" alt="StayNest Light Mode with Best Deals Banner" width="100%" /> | <img src="docs/screenshots/01_dark_mode_home.png" alt="StayNest OLED Night Mode" width="100%" /> |
+
+---
+
+### 🔍 Smart Search Filters & Full-Screen Photo Lightbox
+Quick destination pills, guest count steppers, and a responsive full-screen lightbox with keyboard shortcuts and thumbnail strip navigation.
+
+| Search & Destination Quick Pills | Full-Screen Photo Lightbox |
+| :---: | :---: |
+| <img src="docs/screenshots/09_search_filters.png" alt="Search Stays & Filters Modal" width="100%" /> | <img src="docs/screenshots/08_photo_lightbox.png" alt="Full-Screen Photo Lightbox" width="100%" /> |
 
 ---
 
@@ -41,7 +72,7 @@ Interactive check-in and check-out range picker with unavailable booked dates vi
 ---
 
 ### 👥 Group Split-Pay Checkout
-Allows travel groups of 2+ guests to divide reservation costs equally. Generates unique shareable payment URLs (`/split-pay/:shareToken`), dynamic progress bars, and individual settlement tracking.
+Allows travel groups of 2+ guests to divide reservation costs equally, generating shareable payment URLs (`/split-pay/:shareToken`), live completion bars, and per-traveler tracking.
 
 <div align="center">
   <img src="docs/screenshots/04_group_split_pay.png" alt="Group Split Payment Dashboard" width="85%" />
@@ -50,7 +81,7 @@ Allows travel groups of 2+ guests to divide reservation costs equally. Generates
 ---
 
 ### 🏷️ Host Dashboard, 3D Spatial Metrics & Price Negotiations
-Hosts can review real-time confirmed revenue, manage active property listings, and respond to custom guest price negotiation proposals (Accept, Counter-Offer, or Decline).
+Hosts review real-time confirmed revenue, edit or remove property listings, and respond to custom guest price proposals.
 
 <div align="center">
   <img src="docs/screenshots/05_host_dashboard_3d.png" alt="Host Dashboard & Offers" width="85%" />
@@ -59,7 +90,7 @@ Hosts can review real-time confirmed revenue, manage active property listings, a
 ---
 
 ### 💳 Simulated Razorpay Sandbox & 3D Flippable Boarding Pass
-Zero-key test payment checkout modal with simulated UPI, Card, and Netbanking verification, outputting a 3D flippable digital boarding pass complete with door access codes, passenger details, and barcode tokens.
+Zero-key test payment checkout sheet supporting simulated UPI, Card, and Netbanking verification, outputting a 3D flippable digital boarding pass with check-in details.
 
 | Simulated Razorpay Sandbox Sheet | 3D Stay Pass / Confirmation |
 | :---: | :---: |
@@ -69,34 +100,32 @@ Zero-key test payment checkout modal with simulated UPI, Card, and Netbanking ve
 
 ## 🏛️ System Architecture
 
-The following diagram illustrates the end-to-end architecture across client components, state management contexts, Express middleware, database tier, and payment verification:
-
 ```mermaid
 flowchart TD
-    subgraph Client["Frontend Client (React 18 + Vite + Tailwind)"]
-        UI["UI Pages & Bento Grid\n(Home, Details, Host, Trips, Split)"]
-        Components["Reusable 3D Components\n(Tilt3DCard, BookingWidget, DayPicker)"]
-        AuthCtx["AuthContext\n(JWT, User, Wishlist)"]
-        ThemeCtx["ThemeContext\n(Light / Dark Token Engine)"]
+    subgraph Client["Frontend Client (React 18 + Vite + TypeScript + Tailwind)"]
+        UI["Pages (Home, Detail, Host, Trips, Wishlists, SplitPay, 404)"]
+        Components["Components (DealsBanner, PhotoLightbox, Tilt3DCard, BookingWidget)"]
+        AuthCtx["AuthContext (Silent Session, JWT Cookie, Optimistic Wishlist)"]
+        ThemeCtx["ThemeContext (Light Default / OLED Dark Token Engine)"]
     end
 
     subgraph API["Backend API (Node.js + Express + TypeScript)"]
-        Router["Express App & Route Dispatcher"]
-        AuthMid["Auth Middleware\n(Bearer JWT Verification)"]
-        ZodVal["Zod Schema Validator\n(Listing & Booking Payloads)"]
-        
+        Router["Express Server + Security Headers + Static SPA Serving"]
+        AuthMid["Auth Middleware (JWT Cookie + Optional Session Resolver)"]
+        ZodVal["Zod Schema Validators"]
+
         subgraph Endpoints["REST Endpoints"]
-            AuthEP["/api/auth\n(login, register, wishlist)"]
-            ListEP["/api/listings\n(CRUD, search, booked-dates)"]
-            BookEP["/api/bookings\n(orders, split, verify)"]
-            OffEP["/api/offers\n(negotiate, counter, auto-accept)"]
-            HostEP["/api/host\n(dashboard analytics)"]
+            AuthEP["/api/auth (session, login, register, wishlist)"]
+            ListEP["/api/listings (search, sort, CRUD, booked-dates, reviews)"]
+            BookEP["/api/bookings (orders, split-pay, verify, cancel)"]
+            OffEP["/api/offers (negotiate, counter, auto-accept)"]
+            HostEP["/api/host (analytics, host listings)"]
         end
     end
 
     subgraph Data["Database & Payment Providers"]
-        Mongo[("MongoDB / In-Memory Instance\n(Users, Listings, Bookings, Offers)")]
-        Razorpay["Razorpay SDK & Webhooks\n(Sandbox Order ID & Mock Verification)"]
+        Mongo[("MongoDB Atlas / In-Memory MongoDB\n(Users, Listings, Bookings, Offers, Reviews)")]
+        Razorpay["Razorpay SDK & Webhooks\n(Sandbox Order ID & Mock/Live Verification)"]
     end
 
     UI --> AuthCtx
@@ -123,10 +152,10 @@ sequenceDiagram
     participant DB as MongoDB Instance
     actor Host as Property Host
 
-    Guest->>Web: Search destination & select dates on DayPicker
+    Guest->>Web: Browse Best Deals, filter, sort & pick dates on DayPicker
     Web->>Server: GET /api/listings/:id/booked-dates
     Server->>DB: Fetch conflicting reservations
-    DB-->>Web: Cross out reserved dates & calculate INR quote
+    DB-->>Web: Cross out reserved dates & calculate live INR quote
 
     alt Price Negotiation Flow
         Guest->>Web: Submit "Make an Offer" proposal
@@ -148,8 +177,8 @@ sequenceDiagram
     Guest->>Web: Proceed to checkout
     Web->>Server: POST /api/bookings/create-order
     Server-->>Web: Return Razorpay Order ID & Amount
-    Web->>Guest: Display Razorpay Checkout Sheet
-    Guest->>Web: Confirm Payment (Simulated / Live)
+    Web->>Guest: Display Razorpay Checkout Sheet (Mock / Live)
+    Guest->>Web: Confirm Payment
     Web->>Server: POST /api/bookings/verify-payment
     Server->>DB: Update booking to CONFIRMED
     Server-->>Web: Booking verified!
@@ -160,29 +189,41 @@ sequenceDiagram
 
 ## 🛠️ Complete Tech Stack
 
-```
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 18, TypeScript 5.7, Vite 6, Tailwind CSS 3.4, React Router v7, `react-day-picker`, `date-fns`, `lucide-react`, Geist Typography |
+| **Backend** | Node.js, Express 4, TypeScript, Zod validation, `bcryptjs`, `jsonwebtoken`, `cookie-parser`, security headers |
+| **Database** | Mongoose 8 + MongoDB Atlas (or zero-config `mongodb-memory-server` fallback with automatic seeding) |
+| **Payments** | Razorpay SDK (lazy-loaded on live mode) + built-in zero-key Sandbox Mock Checkout & HMAC signature verification |
+| **Deployment** | Single-service Render.com Blueprint (`render.yaml`) serving `/api/*` + static Vite SPA `/*` |
+
+```text
 staynest-airbnb/
 ├── client/                     # Vite + React + TypeScript Frontend
-│   ├── public/                 # Favicons, Web Manifest, PWA assets
+│   ├── public/                 # Web Manifest, robots.txt, PWA metadata
 │   ├── src/
-│   │   ├── api/                # Typed fetch wrapper with error handling
-│   │   ├── components/         # Tilt3DCard, BookingWidget, DayPicker, Navbar
-│   │   ├── context/            # AuthContext & ThemeContext
-│   │   ├── pages/              # Home, Detail, Host, Trips, Wishlist, SplitPay
-│   │   └── types/              # Comprehensive TypeScript interfaces
-│   ├── index.html              # Zero-flicker theme script & Google Fonts
-│   └── tailwind.config.js      # Class-based dark mode & Geist typography
+│   │   ├── api/                # Typed fetch wrapper & INR currency formatter
+│   │   ├── components/         # DealsBanner, PhotoLightbox, Tilt3DCard, BookingWidget, Navbar, SearchModal
+│   │   ├── context/            # AuthContext & ThemeContext (Light default + OLED Dark)
+│   │   ├── pages/              # Home, Detail, Auth, Host, Edit, Trips, Wishlist, SplitPay, NotFound
+│   │   ├── utils/              # Lazy Razorpay script loader
+│   │   └── types/              # Strict TypeScript domain interfaces
+│   ├── index.html              # Zero-flicker Light/Dark boot script & Geist Fonts
+│   └── tailwind.config.js      # Class-based dark mode & Geist font family
 │
 ├── server/                     # Express + TypeScript Backend API
 │   ├── src/
-│   │   ├── config/             # Database connection & MongoDB memory boot
-│   │   ├── middleware/         # JWT Bearer token authentication
-│   │   ├── models/             # Mongoose schemas (Listing, Booking, User, Offer)
-│   │   ├── routes/             # Auth, Listings, Bookings, Host, Offers
-│   │   ├── seed/               # Sample data generator for 12 curated stays
-│   │   └── utils/              # Date overlap detection algorithms
+│   │   ├── config/             # Database connection & In-Memory MongoDB boot
+│   │   ├── middleware/         # JWT cookie auth + optional session resolver
+│   │   ├── models/             # Mongoose schemas (Listing, Booking, User, Offer, Review)
+│   │   ├── routes/             # Auth, Listings, Bookings, Host, Offers, Webhooks
+│   │   ├── seed/               # Automatic demo data seeder (10 curated stays across India)
+│   │   └── utils/              # Date overlap detection & quote math
 │   └── tsconfig.json           # Strict TypeScript configuration
-└── docs/                       # High-resolution architectural screenshots
+│
+├── docs/screenshots/           # Application UI screenshots
+├── render.yaml                 # 1-Click Render.com Blueprint config
+└── package.json                # Unified workspace scripts
 ```
 
 ---
@@ -206,113 +247,99 @@ npm run install:all
 npm run dev
 ```
 - **Web Application:** http://localhost:5173
-- **Backend API:** http://localhost:5000/api/health
+- **Backend API Health:** http://localhost:5000/api/health
 
-### 4. Build for Production
+### 4. Build & Run Production Locally
 ```bash
 npm run build
+npm start
 ```
 
 ---
 
 ## ☁️ Deploy to Render.com
 
-StayNest is configured for single-service full-stack deployment on [Render.com](https://render.com). The Express backend serves the API on `/api/*` and statically serves the built React SPA on `/*` with client-side routing fallback. This saves free tier hours, eliminates cross-origin cookie issues (`credentials: 'include'`), and runs completely free.
+Live production deployment: **[https://staynest-stays.onrender.com](https://staynest-stays.onrender.com)**
+
+StayNest is configured for single-service full-stack deployment on [Render.com](https://render.com). Express serves the REST API under `/api/*` and statically serves the built React SPA under `/*` with wildcard SPA fallback — avoiding cross-origin cookie issues (`credentials: 'include'`) and running cleanly on the free tier.
 
 ### Option 1: 1-Click Blueprint Deployment (Recommended)
 
 The repository includes a ready-to-use [`render.yaml`](render.yaml) blueprint:
 
 1. Sign up or log in to [Render Dashboard](https://dashboard.render.com/).
-2. Click **New +** in the top navigation bar and select **Blueprint**.
-3. Connect your GitHub repository (`https://github.com/26Utkarsh/staynest-airbnb`).
-4. Render will automatically detect `render.yaml`, parse the build and start commands, and generate a secure random `JWT_SECRET`.
-5. Click **Apply**. Render will install dependencies, compile the TypeScript backend and React frontend, and deploy your live URL (e.g. `https://staynest-stays.onrender.com`).
+2. Click **New +** → **Blueprint**.
+3. Connect `https://github.com/26Utkarsh/staynest-airbnb`.
+4. Render automatically detects `render.yaml`, configures build/start commands, sets `name: staynest-stays`, and generates a secure `JWT_SECRET`.
+5. Click **Apply**.
 
-> **Note:** `render.yaml` intentionally names the Render service `staynest-stays` (rather than including `"airbnb"` in the public subdomain) so automated browser security scanners do not mistakenly flag the `*.onrender.com` URL as brand impersonation.
+> **Tip:** Keeping `airbnb` out of the public `*.onrender.com` service subdomain avoids automated browser brand-impersonation false positives.
 
 ---
 
 ### Option 2: Manual Web Service Deployment
 
-If you prefer to configure the Web Service manually:
-
-1. In Render Dashboard, click **New +** → **Web Service**.
-2. Connect your GitHub repository: `https://github.com/26Utkarsh/staynest-airbnb`.
-3. Configure the following service settings:
-
 | Setting | Value |
 | :--- | :--- |
 | **Name** | `staynest-stays` |
-| **Region** | Oregon (US West) or your closest region |
 | **Branch** | `main` |
-| **Root Directory** | *(leave blank / project root)* |
 | **Runtime** | `Node` |
 | **Build Command** | `npm run install:all && npm run build` |
 | **Start Command** | `npm start` |
-| **Instance Type** | `Free` |
+| **Health Check Path** | `/api/health` |
 
-4. Scroll down to **Health Check Path** and set it to:
-   ```text
-   /api/health
-   ```
-
-5. Under **Environment Variables**, add the following keys:
-
-| Key | Value | Description |
+| Environment Variable | Value | Description |
 | :--- | :--- | :--- |
-| `NODE_ENV` | `production` | Enables production optimizations and client serving |
-| `PORT` | `10000` | Render default port (injected automatically or specified) |
-| `MONGO_URI` | `memory` | Built-in in-memory MongoDB (or your MongoDB Atlas connection string) |
-| `JWT_SECRET` | *(click Generate or enter a random 32+ char string)* | Secret for signing JWT authentication tokens |
-| `RAZORPAY_KEY_ID` | `mock` | Mock sandbox key (or real `rzp_test_...` key) |
-| `RAZORPAY_KEY_SECRET` | `mock_secret` | Mock sandbox secret (or real test secret) |
+| `NODE_ENV` | `production` | Enables production SPA serving & secure cookies |
+| `PORT` | `10000` | Render default port |
+| `MONGO_URI` | `memory` | In-memory MongoDB (or your MongoDB Atlas URI) |
+| `JWT_SECRET` | *(32+ random chars)* | Secret for signing JWT session tokens |
+| `RAZORPAY_KEY_ID` | `mock` | Sandbox mock key (or real `rzp_test_...` key) |
+| `RAZORPAY_KEY_SECRET` | `mock_secret` | Sandbox mock secret (or real test secret) |
 | `RAZORPAY_WEBHOOK_SECRET` | `mock_webhook_secret` | Webhook verification secret |
-
-6. Click **Create Web Service**. Your app will build and go live within 2–3 minutes!
 
 ---
 
 ### 💾 Persistent Database with MongoDB Atlas (Optional)
 
-By default, `MONGO_URI=memory` runs an automatic in-memory MongoDB instance with pre-seeded properties and demo accounts. If you want user bookings, reviews, and host listings to persist across Render sleep/wake cycles:
+By default, `MONGO_URI=memory` spins up an in-memory MongoDB instance with pre-seeded stays and demo accounts. For persistent bookings and listings across restarts:
 
-1. Create a free M0 cluster at [MongoDB Atlas](https://www.mongodb.com/cloud/atlas).
-2. Go to **Network Access** and allow IP address `0.0.0.0/0` (all incoming connections from Render).
-3. Under **Database Access**, create a database user and password.
-4. Copy your connection string (`mongodb+srv://<user>:<password>@cluster0.xxx.mongodb.net/staynest?retryWrites=true&w=majority`).
-5. In Render Dashboard under **Environment**, update `MONGO_URI` to your Atlas connection string.
-6. Trigger a redeploy — StayNest will automatically seed the initial properties on first run without overwriting existing data!
+1. Create a free cluster on [MongoDB Atlas](https://www.mongodb.com/cloud/atlas).
+2. Whitelist `0.0.0.0/0` under **Network Access** and create a database user.
+3. Update `MONGO_URI` in Render's **Environment** settings to your Atlas connection string and redeploy.
 
 ---
 
 ## 🔑 Demo Accounts
 
-Use these pre-seeded demo accounts to test all guest and host capabilities:
+Use the built-in one-click login buttons on `/auth` or sign in manually:
 
 | Role | Email | Password | Pre-loaded Access |
 | :--- | :--- | :--- | :--- |
-| **Demo Guest** | `guest@demo.com` | `password123` | Booking checkout, Wishlist, Group Split-Pay, Trips |
-| **Demo Host** | `host@demo.com` | `password123` | Host Dashboard, Create/Edit Listings, Manage Offers |
+| **Demo Guest** | `guest@demo.com` | `password123` | Booking checkout, Wishlists, Group Split-Pay, Trips, Offers |
+| **Demo Host** | `host@demo.com` | `password123` | Host Dashboard, Create/Edit/Delete Listings, Offer Negotiation |
 
 ---
 
 ## 📡 API Endpoints
 
 ### 🔐 Authentication (`/api/auth`)
+- `GET /api/auth/session` — Silent session check (`200 { user: null }` when signed out).
 - `POST /api/auth/register` — Create a new guest or host account.
-- `POST /api/auth/login` — Sign in and receive JWT token.
-- `GET /api/auth/me` — Retrieve authenticated user profile.
+- `POST /api/auth/login` — Sign in and receive HTTP-only JWT cookie.
+- `POST /api/auth/logout` — Clear session cookie.
+- `GET /api/auth/me` — Retrieve authenticated user profile (`401` if unauthenticated).
 - `POST /api/auth/wishlist/:listingId` — Toggle listing bookmark.
 - `GET /api/auth/wishlist` — Retrieve populated saved listings.
 
 ### 🏡 Listings (`/api/listings`)
-- `GET /api/listings` — Search properties with filters (category, location, price, dates).
+- `GET /api/listings` — Search & sort properties (`category`, `location`, `guests`, `minPrice`, `maxPrice`, `checkIn`, `checkOut`, `sort`).
 - `GET /api/listings/:id` — Fetch listing details, host profile, and guest reviews.
-- `GET /api/listings/:id/booked-dates` — Get array of reserved date ranges.
-- `POST /api/listings` — Create new property (Protected, Host only).
-- `PUT /api/listings/:id` — Update property listing (Protected, Host only).
-- `DELETE /api/listings/:id` — Delete property listing (Protected, Host only).
+- `GET /api/listings/:id/booked-dates` — Get reserved date ranges.
+- `POST /api/listings` — Create new property (Protected).
+- `PUT /api/listings/:id` — Update property listing (Protected, Owner only).
+- `DELETE /api/listings/:id` — Delete property listing (Protected, Owner only).
+- `POST /api/listings/:id/reviews` — Submit guest rating & review (Protected).
 
 ### 💳 Bookings & Payments (`/api/bookings`)
 - `POST /api/bookings/create-order` — Initialize Razorpay order (mock or live).
