@@ -12,6 +12,7 @@ import { TripsPage } from './pages/TripsPage';
 import { BookingConfirmationPage } from './pages/BookingConfirmationPage';
 import { WishlistsPage } from './pages/WishlistsPage';
 import { SplitPayPage } from './pages/SplitPayPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
 export default function App() {
   return (
@@ -71,6 +72,7 @@ export default function App() {
               </ProtectedRoute>
             }
           />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

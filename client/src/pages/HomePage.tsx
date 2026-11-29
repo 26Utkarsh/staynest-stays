@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { SearchX } from 'lucide-react';
-import { Listing, SearchFilters } from '../types';
-import { apiRequest } from '../api/client';
+import { SearchX, X, ArrowUpDown } from 'lucide-react';
+import { Listing, SearchFilters, SortOption } from '../types';
+import { apiRequest, formatINR } from '../api/client';
 import { Navbar } from '../components/Navbar';
 import { CategoryBar } from '../components/CategoryBar';
 import { SearchModal } from '../components/SearchModal';
@@ -15,6 +15,7 @@ const INITIAL_FILTERS: SearchFilters = {
   checkIn: '',
   checkOut: '',
   maxPrice: '',
+  sort: 'recommended',
 };
 
 export function HomePage() {
@@ -26,7 +27,11 @@ export function HomePage() {
 
   function handleSelectDeal(deal: DealPromo) {
     setActiveDealId(deal.id);
-    setFilters({ ...INITIAL_FILTERS, ...deal.filterPatch });
+    setFilters((prev) => ({
+      ...INITIAL_FILTERS,
+      sort: prev.sort || 'recommended',
+      ...deal.filterPatch,
+    }));
   }
 
   function handleResetAll() {
@@ -44,6 +49,7 @@ export function HomePage() {
       params.set('checkOut', filters.checkOut);
     }
     if (filters.maxPrice) params.set('maxPrice', filters.maxPrice);
+    if (filters.sort && filters.sort !== 'recommended') params.set('sort', filters.sort);
 
     setLoading(true);
     apiRequest<{ listings: Listing[] }>(`/api/listings?${params.toString()}`)
@@ -56,8 +62,54 @@ export function HomePage() {
     filters.location || filters.guests > 1 || filters.checkIn || filters.maxPrice
   );
 
+  const activeChips: Array<{ key: string; label: string; clear: () => void }> = [];
+  if (filters.category !== 'All') {
+    activeChips.push({
+      key: 'category',
+      label: `Category: ${filters.category}`,
+      clear: () => {
+        setActiveDealId(null);
+        setFilters((p) => ({ ...p, category: 'All' }));
+      },
+    });
+  }
+  if (filters.location.trim()) {
+    activeChips.push({
+      key: 'location',
+      label: `Where: ${filters.location.trim()}`,
+      clear: () => {
+        setActiveDealId(null);
+        setFilters((p) => ({ ...p, location: '' }));
+      },
+    });
+  }
+  if (filters.guests > 1) {
+    activeChips.push({
+      key: 'guests',
+      label: `${filters.guests}+ guests`,
+      clear: () => {
+        setActiveDealId(null);
+        setFilters((p) => ({ ...p, guests: 1 }));
+      },
+    });
+  }
+  if (filters.checkIn && filters.checkOut) {
+    activeChips.push({
+      key: 'dates',
+      label: `${filters.checkIn} → ${filters.checkOut}`,
+      clear: () => setFilters((p) => ({ ...p, checkIn: '', checkOut: '' })),
+    });
+  }
+  if (filters.maxPrice) {
+    activeChips.push({
+      key: 'maxPrice',
+      label: `Up to ${formatINR(Number(filters.maxPrice))}/nt`,
+      clear: () => setFilters((p) => ({ ...p, maxPrice: '' })),
+    });
+  }
+
   return (
-    <div className="min-h-[100dvh] bg-white dark:bg-black text-neutral-900 dark:text-[#EDEDED] transition-colors">
+    <div className="min-h-[100dvh] bg-white dark:bg-black text-neutral-900 dark:text-[#EDEDED] transition-colors flex flex-col">
       <Navbar
         onOpenSearch={() => setSearchOpen(true)}
         activeLocation={filters.location}
@@ -74,30 +126,64 @@ export function HomePage() {
         hasActiveFilters={hasActiveFilters}
       />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <main className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1">
         <DealsBanner
           activeDealId={activeDealId}
           onSelectDeal={handleSelectDeal}
           onClearDeal={handleResetAll}
         />
 
-        <div className="flex items-center justify-between gap-4 mb-4">
-          <p className="text-sm font-medium text-neutral-600 dark:text-[#9CA3AF]">
-            {loading
-              ? 'Loading curated stays...'
-              : `${listings.length} ${listings.length === 1 ? 'stay' : 'stays'} available${
-                  filters.category !== 'All' ? ` in ${filters.category}` : ''
-                }${filters.location ? ` · ${filters.location}` : ''}`}
-          </p>
-          {(hasActiveFilters || filters.category !== 'All' || activeDealId) && (
-            <button
-              type="button"
-              onClick={handleResetAll}
-              className="text-xs font-semibold text-brand dark:text-[#006EFE] hover:underline cursor-pointer"
+        {/* Results Bar: Count, Active Filter Chips & Sort Selector */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="text-sm font-semibold text-neutral-800 dark:text-[#EDEDED] mr-1">
+              {loading
+                ? 'Loading curated stays...'
+                : `${listings.length} ${listings.length === 1 ? 'stay' : 'stays'} available`}
+            </p>
+
+            {activeChips.map((chip) => (
+              <button
+                key={chip.key}
+                type="button"
+                onClick={chip.clear}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-neutral-100 dark:bg-[#141414] border border-neutral-200 dark:border-[#262626] text-neutral-700 dark:text-[#EDEDED] hover:border-neutral-400 dark:hover:border-[#383838] transition cursor-pointer"
+              >
+                <span>{chip.label}</span>
+                <X className="w-3 h-3 text-neutral-500" />
+              </button>
+            ))}
+
+            {activeChips.length > 0 && (
+              <button
+                type="button"
+                onClick={handleResetAll}
+                className="text-xs font-semibold text-brand dark:text-[#006EFE] hover:underline px-1.5 py-1 cursor-pointer"
+              >
+                Reset all
+              </button>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
+            <ArrowUpDown className="w-3.5 h-3.5 text-neutral-500 dark:text-[#9CA3AF]" />
+            <label htmlFor="sort-stays" className="text-xs font-medium text-neutral-500 dark:text-[#9CA3AF]">
+              Sort:
+            </label>
+            <select
+              id="sort-stays"
+              value={filters.sort || 'recommended'}
+              onChange={(e) =>
+                setFilters((prev) => ({ ...prev, sort: e.target.value as SortOption }))
+              }
+              className="text-xs font-semibold rounded-xl border border-neutral-200 dark:border-[#262626] bg-white dark:bg-[#0A0A0A] text-neutral-800 dark:text-[#EDEDED] px-3 py-2 focus:outline-none focus:border-neutral-900 dark:focus:border-[#006EFE] cursor-pointer dark:[color-scheme:dark]"
             >
-              Reset view
-            </button>
-          )}
+              <option value="recommended">Recommended</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="rating_desc">Top Rated</option>
+            </select>
+          </div>
         </div>
 
         {loading ? (

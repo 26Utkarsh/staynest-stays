@@ -3,7 +3,7 @@ import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
 import { z } from 'zod';
 import { User } from '../models/User.js';
-import { AuthRequest, requireAuth, signToken } from '../middleware/auth.js';
+import { AuthRequest, getOptionalUser, requireAuth, signToken } from '../middleware/auth.js';
 
 const router = Router();
 
@@ -97,6 +97,25 @@ router.post('/login', async (req, res) => {
 router.post('/logout', (_req, res) => {
   res.clearCookie('staynest_token');
   res.json({ message: 'Logged out' });
+});
+
+router.get('/session', async (req: AuthRequest, res) => {
+  const user = await getOptionalUser(req);
+  if (!user) {
+    res.json({ user: null });
+    return;
+  }
+
+  res.json({
+    user: {
+      id: user._id,
+      name: user.name,
+      email: user.email,
+      avatar: user.avatar,
+      bio: user.bio,
+      wishlist: (user.wishlist || []).map((id) => id.toString()),
+    },
+  });
 });
 
 router.get('/me', requireAuth, (req: AuthRequest, res) => {

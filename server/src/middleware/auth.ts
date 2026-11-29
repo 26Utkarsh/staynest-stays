@@ -12,24 +12,26 @@ export function signToken(userId: string): string {
   return jwt.sign({ sub: userId }, JWT_SECRET(), { expiresIn: '7d' });
 }
 
-export async function requireAuth(req: AuthRequest, res: Response, next: NextFunction): Promise<void> {
+export async function getOptionalUser(req: AuthRequest): Promise<IUser | null> {
   try {
     const token = req.cookies?.staynest_token;
-    if (!token) {
-      res.status(401).json({ message: 'Please sign in to continue' });
-      return;
-    }
+    if (!token) return null;
 
     const decoded = jwt.verify(token, JWT_SECRET()) as { sub: string };
     const user = await User.findById(decoded.sub).select('-passwordHash');
-    if (!user) {
-      res.status(401).json({ message: 'Session invalid or user not found' });
-      return;
-    }
-
-    req.user = user;
-    next();
+    return user || null;
   } catch {
-    res.status(401).json({ message: 'Session expired, please sign in again' });
+    return null;
   }
+}
+
+export async function requireAuth(req: AuthRequest, res: Response, next: NextFunction): Promise<void> {
+  const user = await getOptionalUser(req);
+  if (!user) {
+    res.status(401).json({ message: 'Please sign in to continue' });
+    return;
+  }
+
+  req.user = user;
+  next();
 }

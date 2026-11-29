@@ -149,6 +149,8 @@ export interface Offer {
   updatedAt: string;
 }
 
+export type SortOption = 'recommended' | 'price_asc' | 'price_desc' | 'rating_desc';
+
 export interface SearchFilters {
   category: string;
   location: string;
@@ -156,4 +158,5 @@ export interface SearchFilters {
   checkIn: string;
   checkOut: string;
   maxPrice: string;
+  sort?: SortOption;
 }

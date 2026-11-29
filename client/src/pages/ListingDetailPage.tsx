@@ -1,11 +1,49 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, MapPin, Star, Users, BedDouble, Bath, Heart } from 'lucide-react';
+import {
+  ArrowLeft,
+  CheckCircle2,
+  MapPin,
+  Star,
+  Users,
+  BedDouble,
+  Bath,
+  Heart,
+  Share2,
+  Check,
+  Images,
+  Wifi,
+  Waves,
+  Flame,
+  Car,
+  Coffee,
+  Wind,
+  Utensils,
+  Tv,
+  Laptop,
+  Trees,
+} from 'lucide-react';
 import { Listing, Review } from '../types';
 import { apiRequest, formatINR } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { Navbar } from '../components/Navbar';
 import { BookingWidget } from '../components/BookingWidget';
+import { PhotoLightbox } from '../components/PhotoLightbox';
+
+function getAmenityIcon(amenity: string) {
+  const lower = amenity.toLowerCase();
+  if (lower.includes('wi-fi') || lower.includes('wifi')) return Wifi;
+  if (lower.includes('pool') || lower.includes('ocean') || lower.includes('sea') || lower.includes('beach') || lower.includes('lake')) return Waves;
+  if (lower.includes('fireplace') || lower.includes('firepit') || lower.includes('heated')) return Flame;
+  if (lower.includes('parking') || lower.includes('ev')) return Car;
+  if (lower.includes('coffee') || lower.includes('espresso') || lower.includes('breakfast')) return Coffee;
+  if (lower.includes('air conditioning') || lower.includes('ac')) return Wind;
+  if (lower.includes('kitchen') || lower.includes('chef')) return Utensils;
+  if (lower.includes('tv')) return Tv;
+  if (lower.includes('workspace') || lower.includes('library')) return Laptop;
+  if (lower.includes('garden') || lower.includes('courtyard') || lower.includes('valley') || lower.includes('mountain') || lower.includes('trail')) return Trees;
+  return CheckCircle2;
+}
 
 export function ListingDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -19,6 +57,33 @@ export function ListingDetailPage() {
   const [comment, setComment] = useState('');
   const [reviewError, setReviewError] = useState('');
   const [postingReview, setPostingReview] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [copiedShare, setCopiedShare] = useState(false);
+
+  async function handleShare() {
+    if (!listing) return;
+    const shareUrl = window.location.href;
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: listing.title,
+          text: `${listing.title} in ${listing.city}, ${listing.state}`,
+          url: shareUrl,
+        });
+        return;
+      } catch {
+        // Fallback to clipboard copy
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedShare(true);
+      setTimeout(() => setCopiedShare(false), 2200);
+    } catch {
+      // Clipboard unavailable
+    }
+  }
 
   useEffect(() => {
     if (!id) return;
@@ -100,24 +165,44 @@ export function ListingDetailPage() {
             Back to stays
           </Link>
 
-          <button
-            type="button"
-            onClick={async () => {
-              if (!user) {
-                navigate('/auth', { state: { from: `/listings/${listing._id}` } });
-                return;
-              }
-              await toggleWishlist(listing._id);
-            }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-neutral-300 dark:border-[#262626] hover:border-neutral-900 dark:hover:border-[#006EFE] transition text-sm font-semibold text-neutral-800 dark:text-[#EDEDED] bg-white dark:bg-[#0A0A0A] cursor-pointer shadow-2xs min-h-[44px]"
-          >
-            <Heart
-              className={`w-4 h-4 transition ${
-                isSaved ? 'fill-brand dark:fill-[#006EFE] text-brand dark:text-[#006EFE]' : 'text-neutral-700 dark:text-[#9CA3AF]'
-              }`}
-            />
-            <span>{isSaved ? 'Saved' : 'Save'}</span>
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleShare}
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-neutral-300 dark:border-[#262626] hover:border-neutral-900 dark:hover:border-[#006EFE] transition text-sm font-semibold text-neutral-800 dark:text-[#EDEDED] bg-white dark:bg-[#0A0A0A] cursor-pointer shadow-2xs min-h-[44px]"
+            >
+              {copiedShare ? (
+                <>
+                  <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <span>Link copied</span>
+                </>
+              ) : (
+                <>
+                  <Share2 className="w-4 h-4 text-neutral-700 dark:text-[#9CA3AF]" />
+                  <span>Share</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={async () => {
+                if (!user) {
+                  navigate('/auth', { state: { from: `/listings/${listing._id}` } });
+                  return;
+                }
+                await toggleWishlist(listing._id);
+              }}
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-neutral-300 dark:border-[#262626] hover:border-neutral-900 dark:hover:border-[#006EFE] transition text-sm font-semibold text-neutral-800 dark:text-[#EDEDED] bg-white dark:bg-[#0A0A0A] cursor-pointer shadow-2xs min-h-[44px]"
+            >
+              <Heart
+                className={`w-4 h-4 transition ${
+                  isSaved ? 'fill-brand dark:fill-[#006EFE] text-brand dark:text-[#006EFE]' : 'text-neutral-700 dark:text-[#9CA3AF]'
+                }`}
+              />
+              <span>{isSaved ? 'Saved' : 'Save'}</span>
+            </button>
+          </div>
         </div>
 
         <h1 className="text-2xl sm:text-3xl font-bold text-neutral-900 dark:text-[#EDEDED]">{listing.title}</h1>
@@ -141,38 +226,65 @@ export function ListingDetailPage() {
         <div className="md:hidden relative mb-8 rounded-2xl overflow-hidden border border-neutral-200 dark:border-[#1F1F1F]">
           <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar aspect-[4/3] bg-neutral-100 dark:bg-[#0A0A0A]">
             {gallery.map((img, idx) => (
-              <div key={idx} className="w-full flex-shrink-0 snap-center h-full relative">
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setLightboxIndex(idx)}
+                className="w-full flex-shrink-0 snap-center h-full relative cursor-pointer"
+              >
                 <img
                   src={img}
                   alt={`${listing.title} view ${idx + 1}`}
                   className="w-full h-full object-cover"
                 />
-              </div>
+              </button>
             ))}
           </div>
-          <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-xs text-white text-xs font-semibold">
-            {gallery.length} photos · Swipe ➔
-          </div>
+          <button
+            type="button"
+            onClick={() => setLightboxIndex(0)}
+            className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-xs text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Images className="w-3.5 h-3.5" />
+            {listing.images.length} photos
+          </button>
         </div>
 
         {/* Desktop Photo Gallery Bento Grid (md+) */}
-        <div className="hidden md:grid md:grid-cols-4 gap-2.5 rounded-2xl overflow-hidden mb-10 max-h-[460px] border border-neutral-200 dark:border-[#1F1F1F]">
-          <div className="md:col-span-2 md:row-span-2 h-72 md:h-[460px]">
+        <div className="hidden md:grid md:grid-cols-4 gap-2.5 rounded-2xl overflow-hidden mb-10 max-h-[460px] border border-neutral-200 dark:border-[#1F1F1F] relative">
+          <button
+            type="button"
+            onClick={() => setLightboxIndex(0)}
+            className="md:col-span-2 md:row-span-2 h-72 md:h-[460px] overflow-hidden cursor-pointer"
+          >
             <img
               src={gallery[0]}
               alt={listing.title}
-              className="w-full h-full object-cover hover:brightness-95 transition"
+              className="w-full h-full object-cover hover:brightness-95 hover:scale-[1.01] transition duration-300"
             />
-          </div>
+          </button>
           {gallery.slice(1).map((img, idx) => (
-            <div key={idx} className="h-[225px]">
+            <button
+              key={idx}
+              type="button"
+              onClick={() => setLightboxIndex(idx + 1)}
+              className="h-[225px] overflow-hidden cursor-pointer"
+            >
               <img
                 src={img}
                 alt={`${listing.title} view ${idx + 2}`}
-                className="w-full h-full object-cover hover:brightness-95 transition"
+                className="w-full h-full object-cover hover:brightness-95 hover:scale-[1.02] transition duration-300"
               />
-            </div>
+            </button>
           ))}
+          <button
+            type="button"
+            onClick={() => setLightboxIndex(0)}
+            className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/95 dark:bg-black/90 text-neutral-900 dark:text-[#EDEDED] border border-neutral-200 dark:border-[#262626] text-xs font-semibold shadow-md hover:scale-[1.02] transition cursor-pointer"
+          >
+            <Images className="w-4 h-4" />
+            Show all {listing.images.length} photos
+          </button>
         </div>
 
         {/* Two-Column Content + Sticky Quote Widget */}
@@ -212,12 +324,15 @@ export function ListingDetailPage() {
             <div className="pb-6 border-b border-neutral-200 dark:border-[#1F1F1F]">
               <h3 className="text-lg font-semibold mb-4 text-neutral-900 dark:text-[#EDEDED]">What this place offers</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {listing.amenities.map((amenity) => (
-                  <div key={amenity} className="flex items-center gap-2.5 text-neutral-700 dark:text-[#EDEDED] text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-[#006EFE] shrink-0" />
-                    <span>{amenity}</span>
-                  </div>
-                ))}
+                {listing.amenities.map((amenity) => {
+                  const Icon = getAmenityIcon(amenity);
+                  return (
+                    <div key={amenity} className="flex items-center gap-3 text-neutral-700 dark:text-[#EDEDED] text-sm">
+                      <Icon className="w-4 h-4 text-brand dark:text-[#006EFE] shrink-0" />
+                      <span>{amenity}</span>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
@@ -326,6 +441,14 @@ export function ListingDetailPage() {
           Reserve
         </button>
       </div>
+
+      <PhotoLightbox
+        images={listing.images}
+        title={listing.title}
+        activeIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onChangeIndex={setLightboxIndex}
+      />
     </div>
   );
 }

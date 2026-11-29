@@ -26,9 +26,16 @@ const listingInputSchema = z.object({
   images: z.array(z.string().url('Each image must be a valid URL')).min(1, 'Provide at least one photo URL'),
 });
 
+const SORT_OPTIONS: Record<string, Record<string, 1 | -1>> = {
+  recommended: { createdAt: -1 },
+  price_asc: { pricePerNight: 1 },
+  price_desc: { pricePerNight: -1 },
+  rating_desc: { rating: -1, reviewCount: -1 },
+};
+
 router.get('/', async (req, res) => {
   try {
-    const { category, location, guests, minPrice, maxPrice, checkIn, checkOut } = req.query;
+    const { category, location, guests, minPrice, maxPrice, checkIn, checkOut, sort } = req.query;
     const filter: Record<string, unknown> = {};
 
     if (category && typeof category === 'string' && category !== 'All') {
@@ -71,9 +78,10 @@ router.get('/', async (req, res) => {
       }
     }
 
+    const sortKey = typeof sort === 'string' && SORT_OPTIONS[sort] ? sort : 'recommended';
     const listings = await Listing.find(filter)
       .populate('host', 'name avatar')
-      .sort({ createdAt: -1 });
+      .sort(SORT_OPTIONS[sortKey]);
 
     res.json({ listings });
   } catch (err) {
