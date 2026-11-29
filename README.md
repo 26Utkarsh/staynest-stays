@@ -6,7 +6,7 @@
 An end-to-end, production-ready property discovery, dynamic pricing negotiation, group split-pay, and stay reservation platform built with **React 18, TypeScript, Tailwind CSS, Node.js, Express, MongoDB, and Razorpay**.
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-staynest--stays.onrender.com-FF385C?style=for-the-badge&logo=render&logoColor=white)](https://staynest-stays.onrender.com)
-[![GitHub Repo](https://img.shields.io/badge/GitHub-26Utkarsh%2Fstaynest--airbnb-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/26Utkarsh/staynest-airbnb)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-26Utkarsh%2Fstaynest--stays-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/26Utkarsh/staynest-stays)
 
 [![React](https://img.shields.io/badge/React-18.3.1-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -237,8 +237,8 @@ staynest-airbnb/
 ### 2. Installation
 Clone the repository and install all dependencies in one command:
 ```bash
-git clone https://github.com/26Utkarsh/staynest-airbnb.git
-cd staynest-airbnb
+git clone https://github.com/26Utkarsh/staynest-stays.git
+cd staynest-stays
 npm run install:all
 ```
 
@@ -269,7 +269,7 @@ The repository includes a ready-to-use [`render.yaml`](render.yaml) blueprint:
 
 1. Sign up or log in to [Render Dashboard](https://dashboard.render.com/).
 2. Click **New +** → **Blueprint**.
-3. Connect `https://github.com/26Utkarsh/staynest-airbnb`.
+3. Connect `https://github.com/26Utkarsh/staynest-stays`.
 4. Render automatically detects `render.yaml`, configures build/start commands, sets `name: staynest-stays`, and generates a secure `JWT_SECRET`.
 5. Click **Apply**.
 
